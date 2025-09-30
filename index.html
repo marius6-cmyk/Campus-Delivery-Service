@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>CLSU Hatid - Campus Delivery Service</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Mobile Landing Page -->
+    <div id="landing-page" class="page active">
+        <div class="mobile-hero">
+            <div class="hero-content">
+                <div class="app-logo">
+                    <div class="logo-icon">🎓</div>
+                    <h1>CLSU Hatid</h1>
+                    <p>Campus Delivery Service</p>
+                </div>
+                <div class="hero-text">
+                    <h2>Safe & Reliable Delivery</h2>
+                    <p>Your trusted campus delivery partner for documents, packages, food, and academic materials.</p>
+                </div>
+                <div class="hero-actions">
+                    <button class="btn btn--primary btn--full-width" onclick="showPage('login-page')">Get Started</button>
+                    <p class="login-link">Already have an account? <a href="#" onclick="showPage('login-page')">Sign in</a></p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="features-mobile">
+            <div class="feature-item">
+                <div class="feature-icon">📦</div>
+                <div class="feature-info">
+                    <h3>Multiple Services</h3>
+                    <p>Documents, packages, food & more</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🚚</div>
+                <div class="feature-info">
+                    <h3>Real-time Tracking</h3>
+                    <p>Track your order every step</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">💳</div>
+                <div class="feature-info">
+                    <h3>Multiple Payment Options</h3>
+                    <p>Cash, GCash, Campus Card</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Login Page -->
+    <div id="login-page" class="page">
+        <div class="mobile-header">
+            <button class="back-btn" onclick="showPage('landing-page')">←</button>
+            <h2>Sign In</h2>
+            <div></div>
+        </div>
+        
+        <div class="mobile-content">
+            <form id="login-form" class="mobile-form">
+                <div class="form-group">
+                    <label class="form-label">Email or ID Number</label>
+                    <input type="text" id="login-email" class="form-control" required placeholder="Enter your email or ID">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" id="login-password" class="form-control" required placeholder="Enter your password">
+                </div>
+                <button type="submit" class="btn btn--primary btn--full-width">Sign In</button>
+            </form>
+            
+            <div class="auth-footer">
+                <p>Don't have an account? <a href="#" onclick="showPage('register-page')">Register here</a></p>
+                <p style="font-size: 12px; color: var(--color-text-secondary);">
+                    Demo: maria.santos@clsu.edu.ph / password123
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Register Page -->
+    <div id="register-page" class="page">
+        <div class="mobile-header">
+            <button class="back-btn" onclick="showPage('landing-page')">←</button>
+            <h2>Register</h2>
+            <div></div>
+        </div>
+        
+        <div class="mobile-content">
+            <form id="register-form" class="mobile-form">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" id="register-name" class="form-control" required placeholder="Your full name">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Student/Employee ID</label>
+                    <input type="text" id="register-id" class="form-control" required placeholder="Your ID number">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" id="register-email" class="form-control" required placeholder="your.email@clsu.edu.ph">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Phone Number</label>
+                    <input type="tel" id="register-phone" class="form-control" required placeholder="09XXXXXXXXX">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Role</label>
+                    <select id="register-role" class="form-control" required>
+                        <option value="">Select Role</option>
+                        <option value="Student">Student</option>
+                        <option value="Staff">Staff</option>
+                        <option value="Driver">Driver</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Department/College</label>
+                    <select id="register-department" class="form-control" required>
+                        <option value="">Select Department</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" id="register-password" class="form-control" required placeholder="Create a password">
+                </div>
+                <button type="submit" class="btn btn--primary btn--full-width">Create Account</button>
+            </form>
+            
+            <div class="auth-footer">
+                <p>Already have an account? <a href="#" onclick="showPage('login-page')">Sign in here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Dashboard -->
+    <div id="dashboard-page" class="page">
+        <div class="mobile-header">
+            <div class="header-user">
+                <div class="user-avatar">👤</div>
+                <div class="user-info">
+                    <h3 id="user-name">Loading...</h3>
+                    <p id="user-role">Student</p>
+                </div>
+            </div>
+            <button class="logout-btn" onclick="logout()">⋯</button>
+        </div>
+
+        <div class="mobile-content">
+            <div class="quick-stats">
+                <div class="stat-item">
+                    <div class="stat-value" id="total-orders">0</div>
+                    <div class="stat-label">Total Orders</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="pending-orders">0</div>
+                    <div class="stat-label">Pending</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="completed-orders">0</div>
+                    <div class="stat-label">Completed</div>
+                </div>
+            </div>
+
+            <div class="action-cards">
+                <div class="action-card" onclick="showPage('booking-page')">
+                    <div class="action-icon">📦</div>
+                    <div class="action-text">
+                        <h3>Book Delivery</h3>
+                        <p>Schedule a new delivery</p>
+                    </div>
+                    <div class="action-arrow">→</div>
+                </div>
+                <div class="action-card" onclick="showPage('orders-page')">
+                    <div class="action-icon">📋</div>
+                    <div class="action-text">
+                        <h3>My Orders</h3>
+                        <p>Track your deliveries</p>
+                    </div>
+                    <div class="action-arrow">→</div>
+                </div>
+            </div>
+
+            <div class="section-header">
+                <h3>Recent Orders</h3>
+                <a href="#" onclick="showPage('orders-page')">View all</a>
+            </div>
+            <div id="recent-orders" class="order-cards">
+                <p class="no-orders">No recent orders</p>
+            </div>
+        </div>
+
+        <div class="bottom-nav">
+            <button class="nav-item active" onclick="showPage('dashboard-page')">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">Home</span>
+            </button>
+            <button class="nav-item" onclick="showPage('booking-page')">
+                <span class="nav-icon">📦</span>
+                <span class="nav-label">Book</span>
+            </button>
+            <button class="nav-item" onclick="showPage('orders-page')">
+                <span class="nav-icon">📋</span>
+                <span class="nav-label">Orders</span>
+            </button>
+            <button class="nav-item" onclick="showPage('profile-page')">
+                <span class="nav-icon">👤</span>
+                <span class="nav-label">Profile</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Booking Page -->
+    <div id="booking-page" class="page">
+        <div class="mobile-header">
+            <button class="back-btn" onclick="showPage('dashboard-page')">←</button>
+            <h2>Book Delivery</h2>
+            <div></div>
+        </div>
+
+        <div class="mobile-content">
+            <div class="booking-steps">
+                <div class="step active" id="step-1">1</div>
+                <div class="step-line"></div>
+                <div class="step" id="step-2">2</div>
+                <div class="step-line"></div>
+                <div class="step" id="step-3">3</div>
+                <div class="step-line"></div>
+                <div class="step" id="step-4">4</div>
+            </div>
+
+            <!-- Step 1: Service Selection -->
+            <div id="booking-step-1" class="booking-step active">
+                <h3>Choose Service Type</h3>
+                <div class="service-options">
+                    <div class="service-option" data-service="Document Delivery">
+                        <div class="service-icon">📄</div>
+                        <div class="service-info">
+                            <h4>Documents</h4>
+                            <p>₱20 - ₱60</p>
+                        </div>
+                    </div>
+                    <div class="service-option" data-service="Package Delivery">
+                        <div class="service-icon">📦</div>
+                        <div class="service-info">
+                            <h4>Packages</h4>
+                            <p>₱35 - ₱75</p>
+                        </div>
+                    </div>
+                    <div class="service-option" data-service="Food Delivery">
+                        <div class="service-icon">🍽️</div>
+                        <div class="service-info">
+                            <h4>Food</h4>
+                            <p>₱30 - ₱65</p>
+                        </div>
+                    </div>
+                    <div class="service-option" data-service="Academic Materials">
+                        <div class="service-icon">📚</div>
+                        <div class="service-info">
+                            <h4>Academic Materials</h4>
+                            <p>₱20 - ₱55</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn btn--primary btn--full-width" onclick="nextBookingStep()" disabled id="next-step-1">Next</button>
+            </div>
+
+            <!-- Step 2: Locations -->
+            <div id="booking-step-2" class="booking-step">
+                <h3>Pickup & Delivery</h3>
+                <div class="location-form">
+                    <div class="form-group">
+                        <label class="form-label">Pickup Location</label>
+                        <select id="pickup-location" class="form-control" onchange="calculateFee()">
+                            <option value="">Select pickup location</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Delivery Location</label>
+                        <select id="delivery-location" class="form-control" onchange="calculateFee()">
+                            <option value="">Select delivery location</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Urgency Level</label>
+                        <select id="urgency-level" class="form-control" onchange="calculateFee()">
+                            <option value="normal">Normal (30-45 mins)</option>
+                            <option value="urgent">Urgent (15-30 mins)</option>
+                            <option value="emergency">Emergency (10-20 mins)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="fee-preview" id="fee-preview" style="display: none;">
+                    <div class="fee-item">
+                        <span>Delivery Fee:</span>
+                        <span id="delivery-fee">₱0</span>
+                    </div>
+                    <div class="fee-item">
+                        <span>Estimated Time:</span>
+                        <span id="estimated-time">-</span>
+                    </div>
+                </div>
+                <div class="step-actions">
+                    <button class="btn btn--outline" onclick="prevBookingStep()">Back</button>
+                    <button class="btn btn--primary" onclick="nextBookingStep()" disabled id="next-step-2">Next</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Details -->
+            <div id="booking-step-3" class="booking-step">
+                <h3>Delivery Details</h3>
+                <form id="delivery-details-form" class="delivery-form">
+                    <div class="form-group">
+                        <label class="form-label">Pickup Contact</label>
+                        <input type="text" id="pickup-contact" class="form-control" placeholder="Contact person name" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Pickup Phone</label>
+                        <input type="tel" id="pickup-phone" class="form-control" placeholder="09XXXXXXXXX" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Recipient Name</label>
+                        <input type="text" id="recipient-name" class="form-control" placeholder="Who will receive" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Recipient Phone</label>
+                        <input type="tel" id="recipient-phone" class="form-control" placeholder="09XXXXXXXXX" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Package Description</label>
+                        <textarea id="package-description" class="form-control" rows="3" placeholder="Describe what needs to be delivered" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Special Instructions (Optional)</label>
+                        <textarea id="special-instructions" class="form-control" rows="2" placeholder="Any special handling instructions"></textarea>
+                    </div>
+                </form>
+                <div class="step-actions">
+                    <button class="btn btn--outline" onclick="prevBookingStep()">Back</button>
+                    <button class="btn btn--primary" onclick="nextBookingStep()" id="next-step-3">Next</button>
+                </div>
+            </div>
+
+            <!-- Step 4: Payment & Confirmation -->
+            <div id="booking-step-4" class="booking-step">
+                <h3>Confirm Order</h3>
+                <div class="order-summary" id="order-summary">
+                    <!-- Order summary will be populated by JavaScript -->
+                </div>
+                
+                <div class="payment-section">
+                    <h4>Payment Method</h4>
+                    <div class="payment-options">
+                        <div class="payment-option active" data-payment="cod">
+                            <div class="payment-icon">💵</div>
+                            <div class="payment-info">
+                                <h5>Cash on Delivery</h5>
+                                <p>Pay when delivered</p>
+                            </div>
+                        </div>
+                        <div class="payment-option" data-payment="gcash">
+                            <div class="payment-icon">📱</div>
+                            <div class="payment-info">
+                                <h5>GCash</h5>
+                                <p>Digital wallet payment</p>
+                            </div>
+                        </div>
+                        <div class="payment-option" data-payment="campus">
+                            <div class="payment-icon">🏫</div>
+                            <div class="payment-info">
+                                <h5>Campus Card</h5>
+                                <p>Use campus card balance</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="step-actions">
+                    <button class="btn btn--outline" onclick="prevBookingStep()">Back</button>
+                    <button class="btn btn--primary" onclick="confirmOrder()" id="confirm-order">Place Order</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Orders Page -->
+    <div id="orders-page" class="page">
+        <div class="mobile-header">
+            <button class="back-btn" onclick="showPage('dashboard-page')">←</button>
+            <h2>My Orders</h2>
+            <div></div>
+        </div>
+
+        <div class="mobile-content">
+            <div class="filter-tabs">
+                <button class="filter-tab active" onclick="filterOrders('all')">All</button>
+                <button class="filter-tab" onclick="filterOrders('pending')">Pending</button>
+                <button class="filter-tab" onclick="filterOrders('active')">Active</button>
+                <button class="filter-tab" onclick="filterOrders('completed')">Completed</button>
+            </div>
+
+            <div id="orders-list" class="order-cards">
+                <p class="no-orders">No orders found</p>
+            </div>
+        </div>
+
+        <div class="bottom-nav">
+            <button class="nav-item" onclick="showPage('dashboard-page')">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">Home</span>
+            </button>
+            <button class="nav-item" onclick="showPage('booking-page')">
+                <span class="nav-icon">📦</span>
+                <span class="nav-label">Book</span>
+            </button>
+            <button class="nav-item active" onclick="showPage('orders-page')">
+                <span class="nav-icon">📋</span>
+                <span class="nav-label">Orders</span>
+            </button>
+            <button class="nav-item" onclick="showPage('profile-page')">
+                <span class="nav-icon">👤</span>
+                <span class="nav-label">Profile</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Order Tracking Page -->
+    <div id="tracking-page" class="page">
+        <div class="mobile-header">
+            <button class="back-btn" onclick="showPage('orders-page')">←</button>
+            <h2>Track Order</h2>
+            <div></div>
+        </div>
+
+        <div class="mobile-content">
+            <div class="tracking-info" id="tracking-info">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Rating Page -->
+    <div id="rating-page" class="page">
+        <div class="mobile-header">
+            <button class="back-btn" onclick="showPage('orders-page')">←</button>
+            <h2>Rate Service</h2>
+            <div></div>
+        </div>
+
+        <div class="mobile-content">
+            <div class="rating-content" id="rating-content">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Page -->
+    <div id="profile-page" class="page">
+        <div class="mobile-header">
+            <button class="back-btn" onclick="showPage('dashboard-page')">←</button>
+            <h2>Profile</h2>
+            <div></div>
+        </div>
+
+        <div class="mobile-content">
+            <div class="profile-avatar">
+                <div class="avatar-circle">👤</div>
+                <h3 id="profile-name-display">Loading...</h3>
+                <p id="profile-role-display">Student</p>
+            </div>
+
+            <form id="profile-form" class="mobile-form">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" id="profile-name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" id="profile-email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Phone Number</label>
+                    <input type="tel" id="profile-phone" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Department</label>
+                    <input type="text" id="profile-department" class="form-control" readonly>
+                </div>
+                <button type="submit" class="btn btn--primary btn--full-width">Update Profile</button>
+            </form>
+        </div>
+
+        <div class="bottom-nav">
+            <button class="nav-item" onclick="showPage('dashboard-page')">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">Home</span>
+            </button>
+            <button class="nav-item" onclick="showPage('booking-page')">
+                <span class="nav-icon">📦</span>
+                <span class="nav-label">Book</span>
+            </button>
+            <button class="nav-item" onclick="showPage('orders-page')">
+                <span class="nav-icon">📋</span>
+                <span class="nav-label">Orders</span>
+            </button>
+            <button class="nav-item active" onclick="showPage('profile-page')">
+                <span class="nav-icon">👤</span>
+                <span class="nav-label">Profile</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay hidden">
+        <div class="loading-spinner"></div>
+        <p>Processing your request...</p>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
